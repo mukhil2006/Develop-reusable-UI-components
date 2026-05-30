@@ -1,0 +1,366 @@
+/* -------------------------------------------------------------
+ * NAVIGATION & MENUS
+ * Custom styled tabs (underline, pill, vertical), breadcrumbs, pagination, and dropdowns.
+ * ------------------------------------------------------------- */
+
+/* -------------------------------------------------------------
+ * TABS (Underline, Pill, Vertical)
+ * ------------------------------------------------------------- */
+
+/* Standard Tab Header Bar */
+.tab-list {
+  display: flex;
+  position: relative;
+  border-bottom: 1px solid var(--border-color);
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-4) 0;
+  gap: var(--space-2);
+}
+
+.tab-item {
+  margin: 0;
+  padding: 0;
+}
+
+/* Tab Action Button */
+.tab-btn {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  border: none;
+  background: transparent;
+  padding: var(--space-3) var(--space-4);
+  cursor: pointer;
+  outline: none;
+  position: relative;
+  transition: color var(--transition-normal);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  color: var(--text-primary);
+}
+
+.tab-btn.is-active {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* Tab Underline Slide Indicator (Pure CSS fallback) */
+.tab-list:not(.js-sliding-tabs) .tab-btn::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-primary);
+  transform: scaleX(0);
+  transition: transform var(--transition-normal);
+}
+
+.tab-list:not(.js-sliding-tabs) .tab-btn.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Premium Dynamic Sliding Underline (Used when JS is active) */
+.tab-slider-line {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background-color: var(--color-primary);
+  transition: all var(--transition-normal);
+}
+
+/* -------------------------------------------------------------
+ * PILL TABS
+ * ------------------------------------------------------------- */
+.tab-list-pill {
+  display: flex;
+  background-color: var(--bg-element);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  border: none;
+  width: max-content;
+  position: relative;
+}
+
+.tab-list-pill .tab-btn {
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+.tab-list-pill .tab-btn.is-active {
+  background-color: var(--bg-card);
+  color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Dynamic slider for pills */
+.tab-slider-pill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  background-color: var(--bg-card);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+  z-index: 0;
+}
+
+.tab-list-pill .tab-btn {
+  position: relative;
+  z-index: 1;
+}
+
+.tab-list-pill .tab-btn.is-active {
+  background-color: transparent; /* Rely on dynamic background slider */
+  box-shadow: none;
+}
+
+/* -------------------------------------------------------------
+ * VERTICAL TABS
+ * ------------------------------------------------------------- */
+.tab-container-vertical {
+  display: flex;
+  gap: var(--space-6);
+}
+
+.tab-list-vertical {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border-color);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  min-width: 180px;
+}
+
+.tab-list-vertical .tab-btn {
+  justify-content: flex-start;
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+.tab-list-vertical .tab-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -1px;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--color-primary);
+  transform: scaleY(0);
+  transition: transform var(--transition-normal);
+}
+
+.tab-list-vertical .tab-btn.is-active::after {
+  transform: scaleY(1);
+}
+
+/* -------------------------------------------------------------
+ * BREADCRUMBS
+ * ------------------------------------------------------------- */
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0 0 var(--space-4) 0;
+  list-style: none;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+}
+
+.breadcrumb-item {
+  display: flex;
+  align-items: center;
+  color: var(--text-muted);
+}
+
+.breadcrumb-item a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.breadcrumb-item a:hover {
+  color: var(--color-primary);
+}
+
+.breadcrumb-item + .breadcrumb-item {
+  padding-left: var(--space-2);
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+  content: "/";
+  padding-right: var(--space-2);
+  color: var(--border-color-hover);
+  font-weight: normal;
+}
+
+.breadcrumb-item.is-active {
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+/* -------------------------------------------------------------
+ * PAGINATION
+ * ------------------------------------------------------------- */
+.pagination {
+  display: flex;
+  padding: 0;
+  margin: var(--space-4) 0;
+  list-style: none;
+  border-radius: var(--radius-sm);
+  gap: var(--space-1.5);
+  align-items: center;
+}
+
+.page-item {
+  display: list-item;
+}
+
+.page-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding: 0 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition-normal), 
+              border-color var(--transition-normal), 
+              color var(--transition-normal);
+}
+
+.page-link:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background-color: var(--color-primary-glass);
+}
+
+.page-item.is-active .page-link {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--text-inverse);
+  font-weight: 600;
+}
+
+.page-item.is-disabled .page-link {
+  color: var(--text-muted);
+  pointer-events: none;
+  background-color: var(--bg-element);
+  border-color: var(--border-color);
+  opacity: 0.6;
+}
+
+/* -------------------------------------------------------------
+ * DROPDOWN MENU
+ * ------------------------------------------------------------- */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1000;
+  display: none;
+  min-width: 12.5rem;
+  padding: 0.5rem 0;
+  margin: 0.5rem 0 0;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  text-align: left;
+  list-style: none;
+  background-color: var(--bg-card);
+  background-clip: padding-box;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transform: scale(0.95) translateY(-10px);
+  transform-origin: top left;
+  transition: opacity var(--transition-normal), transform var(--transition-normal);
+}
+
+/* Right aligned dropdown option */
+.dropdown-menu-right {
+  left: auto;
+  right: 0;
+  transform-origin: top right;
+}
+
+/* Visible Dropdown */
+.dropdown.is-open .dropdown-menu {
+  display: block;
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* Dropdown Elements */
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2.5);
+  width: 100%;
+  padding: 0.5rem var(--space-4);
+  clear: both;
+  font-weight: 400;
+  color: var(--text-secondary);
+  text-align: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  background-color: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.dropdown-item:hover, 
+.dropdown-item:focus {
+  color: var(--color-primary);
+  background-color: var(--color-primary-glass);
+  outline: none;
+}
+
+.dropdown-item.is-active,
+.dropdown-item:active {
+  color: var(--text-inverse);
+  text-decoration: none;
+  background-color: var(--color-primary);
+}
+
+.dropdown-item.is-disabled, 
+.dropdown-item:disabled {
+  color: var(--text-muted);
+  pointer-events: none;
+  background-color: transparent;
+}
+
+.dropdown-divider {
+  height: 0;
+  margin: 0.5rem 0;
+  overflow: hidden;
+  border-top: 1px solid var(--border-color);
+}

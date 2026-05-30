@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether UI - Reusable Component Library</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/showroom.css">
+  <link rel="stylesheet" href="css/components/buttons.css">
+  <link rel="stylesheet" href="css/components/forms.css">
+  <link rel="stylesheet" href="css/components/navigation.css">
+  <link rel="stylesheet" href="css/components/containers.css">
+  <link rel="stylesheet" href="css/components/feedback.css">
+  <link rel="stylesheet" href="css/components/specials.css">
+</head>
+<body>
+
+  <!-- Showroom Header -->
+  <header class="showroom-header">
+    <a href="#overview" class="header-brand">
+      <div class="header-logo">A</div>
+      <span class="header-title">Aether UI</span>
+    </a>
+    
+    <div class="header-actions">
+      <!-- Dark/Light Theme Switcher Toggle -->
+      <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Color Theme">
+        <!-- SVG injected dynamically by JS -->
+      </button>
+      <span class="badge badge-primary badge-pill">v1.0.0</span>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="showroom-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="showroom-sidebar">
+      <!-- Search Input -->
+      <div class="sidebar-search">
+        <div class="search-container">
+          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input type="text" id="component-search" class="form-control" placeholder="Search components..." autocomplete="off">
+          <button class="clear-btn" aria-label="Clear Search">
+            <svg style="width:0.875rem;height:0.875rem" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Lists -->
+      <nav class="sidebar-nav">
+        <div>
+          <div class="nav-section-title">Getting Started</div>
+          <ul class="sidebar-nav-list">
+            <li><a href="#overview" class="sidebar-nav-link">Overview</a></li>
+            <li><a href="#tokens" class="sidebar-nav-link">Design Tokens</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <div class="nav-section-title">Components</div>
+          <ul class="sidebar-nav-list">
+            <li><a href="#buttons" class="sidebar-nav-link">Buttons</a></li>
+            <li><a href="#forms" class="sidebar-nav-link">Inputs & Forms</a></li>
+            <li><a href="#navigation" class="sidebar-nav-link">Navigation</a></li>
+            <li><a href="#containers" class="sidebar-nav-link">Containers</a></li>
+            <li><a href="#feedback" class="sidebar-nav-link">Feedback & Status</a></li>
+            <li><a href="#specials" class="sidebar-nav-link">Specialty Elements</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="showroom-content">
+      
+      <!-- =========================================================
+           SECTION: OVERVIEW
+           ========================================================= -->
+      <section id="overview" class="showroom-section">
+        <div class="section-intro">
+          <h1 class="section-title">Aether UI Library</h1>
+          <p class="section-desc">A premium, highly interactive UI kit engineered using vanilla HTML, CSS, and JS. Zero framework dependencies. Copy, paste, and ship.</p>
+        </div>
+
+        <div class="card card-glass">
+          <h3 class="card-title">Key Philosophy</h3>
+          <p class="text-secondary" style="line-height:1.6">
+            Aether UI focuses on providing lightweight, state-of-the-art web components styled with vanilla CSS. By using HSL CSS variables, you can effortlessly customize the entire theme in seconds. These components are perfect for static sites, backend templates (Laravel, Django), and front-end architectures (React, Vue) alike.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Quick Start Guide</h3>
+          <p class="text-secondary" style="line-height:1.6; margin-bottom: var(--space-3)">
+            To install Aether UI in your application, link the components css sheets in the header and load the Javascript module before the closing body tags.
+          </p>
+          <div class="component-code-drawer">
+            <div class="code-tabs-header">
+              <button class="code-tab-btn is-active" data-lang="html">HTML Link</button>
+              <button class="code-copy-btn">Copy</button>
+            </div>
+            <pre class="code-panel is-active" data-lang="html"><code>&lt;!-- Include in &lt;head&gt; --&gt;
+&lt;link rel="stylesheet" href="css/variables.css"&gt;
+&lt;link rel="stylesheet" href="css/components/buttons.css"&gt;
+&lt;!-- Add other components as needed --&gt;
+
+&lt;!-- Include at end of &lt;body&gt; --&gt;
+&lt;script src="js/components.js"&gt;&lt;/script&gt;</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION: DESIGN TOKENS
+           ========================================================= -->
+      <section id="tokens" class="showroom-section">
+        <div class="section-intro">
+          <h1 class="section-title">Design Tokens</h1>
+          <p class="section-desc">The structural foundation of the design system. Tailor typography, color palettes, spacing, and shadows.</p>
+        </div>
+
+        <!-- Color tokens -->
+        <div class="component-card">
+          <div class="component-meta">
+            <h3 class="component-name">Color Palette</h3>
+            <p class="component-desc">Modern semantic colors constructed with HSL models to simplify dark mode and hover state alterations.</p>
+          </div>
+          
+          <div class="token-grid">
+            <!-- Primary Violet -->
+            <div class="swatch-card">
+              <div class="swatch-preview" style="background-color: var(--color-primary)"></div>
+              <div class="swatch-info">
+                <span class="swatch-name">Primary (Brand)</span>
+                <span class="swatch-value">var(--color-primary)</span>
+              </div>
+            </div>
+            <!-- Secondary Indigo -->
+            <div class="swatch-card">
+              <div class="swatch-preview" style="background-color: var(--color-secondary)"></div>
+              <div class="swatch-info">
+                <span class="swatch-name">Secondary</span>
+                <span class="swatch-value">var(--color-secondary)</span>
+              </div>
+            </div>
+            <!-- Success Emerald -->
+            <div class="swatch-card">
+              <div class="swatch-preview" style="background-color: var(--color-success)"></div>
+              <div class="swatch-info">
+                <span class="swatch-name">Success</span>
+                <span class="swatch-value">var(--color-success)</span>
+              </div>
+            </div>
+            <!-- Warning Amber -->
+            <div class="swatch-card">
+              <div class="swatch-preview" style="background-color: var(--color-warning)"></div>
+              <div class="swatch-info">
+                <span class="swatch-name">Warning</span>
+                <span class="swatch-value">var(--color-warning)</span>
+              </div>
+            </div>
+            <!-- Danger Rose -->
+            <div class="swatch-card">
+              <div class="swatch-preview" style="background-color: var(--color-danger)"></div>
+              <div class="swatch-info">
+                <span class="swatch-name">Danger</span>
+                <span class="swatch-value">var(--color-danger)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spacing Table -->
+        <div class="component-card">
+          <div class="component-meta">
+            <h3 class="component-name">Spacing scale</h3>
+            <p class="component-desc">A proportional 4px grid spacing system representing margins, paddings, and flexbox gaps.</p>
+          </div>
+          <table class="token-table">
+            <thead>
+              <tr>
+                <th>Variable Name</th>
+                <th>Rem Equivalent</th>
+                <th>Pixel Value</th>
+                <th>Preview</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>var(--space-1)</code></td>
+                <td>0.25rem</td>
+                <td>4px</td>
+                <td><span class="token-preview-space" style="width: 4px"></span></td>
+              </tr>
+              <tr>
+                <td><code>var(--space-2)</code></td>
+                <td>0.5rem</td>
+                <td>8px</td>
+                <td><span class="token-preview-space" style="width: 8px"></span></td>
+              </tr>
+              <tr>
+                <td><code>var(--space-4)</code></td>
+                <td>1.0rem</td>
+                <td>16px</td>
+                <td><span class="token-preview-space" style="width: 16px"></span></td>
+              </tr>
+              <tr>
+                <td><code>var(--space-6)</code></td>
+                <td>1.5rem</td>
+                <td>24px</td>
+                <td><span class="token-preview-space" style="width: 24px"></span></td>
+              </tr>
+              <tr>
+                <td><code>var(--space-8)</code></td>
+                <td>2.0rem</td>
+                <td>32px</td>
+                <td><span class="token-preview-space" style="width: 32px"></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Shadows Table -->
+        <div class="component-card">
+          <div class="component-meta">
+            <h3 class="component-name">Shadow Levels</h3>
+            <p class="component-desc">Depth levels used to construct layering, hierarchy, and floating states.</p>
+          </div>
+          <table class="token-table">
+            <thead>
+              <tr>
+                <th>Shadow Level</th>
+                <th>Variable Name</th>
+                <th>Preview</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Small Shadow</td>
+                <td><code>var(--shadow-sm)</code></td>
+                <td><div class="token-preview-shadow" style="box-shadow: var(--shadow-sm)"></div></td>
+              </tr>
+              <tr>
+                <td>Medium Shadow</td>
+                <td><code>var(--shadow-md)</code></td>
+                <td><div class="token-preview-shadow" style="box-shadow: var(--shadow-md)"></div></td>
+              </tr>
+              <tr>
+                <td>Large Elevation</td>
+                <td><code>var(--shadow-lg)</code></td>
+                <td><div class="token-preview-shadow" style="box-shadow: var(--shadow-lg)"></div></td>
+              </tr>
+              <tr>
+                <td>Glowing Accent</td>
+                <td><code>var(--shadow-glow)</code></td>
+                <td><div class="token-preview-shadow" style="box-shadow: var(--shadow-glow)"></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION: BUTTONS
+           ========================================================= -->
+      <section id="buttons" class="showroom-section">
+        <div class="section-intro">
+          <h1 class="section-title">Button Components</h1>
+          <p class="section-desc">Core action buttons supporting dynamic material ripples, size scaling, and loading spinners.</p>
+        </div>
+
+        <!-- Button Variants -->
+        <div class="component-card">
+          <div class="component-meta">
+            <h3 class="component-name">Button Color Variants</h3>
+            <p class="component-desc">Primary, secondary, outline, ghost, and danger variations.</p>
+          </div>
+          
+          <div class="component-sandbox">
+            <button class="btn btn-primary btn-ripple">Primary Action</button>
+            <button class="btn btn-secondary btn-ripple">Secondary</button>
+            <button class="btn btn-outline btn-ripple">Outline</button>
+            <button class="btn btn-ghost btn-ripple">Ghost Button</button>
+            <button class="btn btn-danger btn-ripple">Danger Action</button>
+          </div>
+
+          <div class="component-code-drawer">
+            <div class="code-tabs-header">
+              <button class="code-tab-btn is-active" data-lang="html">HTML</button>
+              <button class="code-tab-btn" data-lang="css">CSS</button>
+              <button class="code-copy-btn">Copy</button>
+            </div>
+            <pre class="code-panel is-active" data-lang="html"><code>&lt;button class="btn btn-primary btn-ripple"&gt;Primary Action&lt;/button&gt;
+&lt;button class="btn btn-secondary btn-ripple"&gt;Secondary&lt;/button&gt;
+&lt;button class="btn btn-outline btn-ripple"&gt;Outline&lt;/button&gt;
+&lt;button class="btn btn-ghost btn-ripple"&gt;Ghost Button&lt;/button&gt;
+&lt;button class="btn btn-danger btn-ripple"&gt;Danger Action&lt;/button&gt;</code></pre>
+            <pre class="code-panel" data-lang="css"><code>/* Import button module classes */
+@import url('components/buttons.css');</code></pre>
+          </div>
+        </div>
+
+        <!-- Button Sizes -->
+        <div class="component-card">
+          <div class="component-meta">
+            <h3 class="component-name">Button Sizing</h3>
+            <p class="component-desc">Small, medium, and large buttons matching page scales.</p>
+          </div>
+          
+          <div class="component-sandbox">
+            <button class="btn btn-sm btn-primary btn-ripple">Small Btn</button>
+            <button class="btn btn-md btn-primary btn-ripple">Medium (Default)</button>
+            <button class="btn btn-lg btn-primary btn-ripple">Large Button</button>
+          </div>
+
+          <div class="component-code-drawer">
+            <div class="code-tabs-header">
+              <button class="code-tab-btn is-active" data-lang="html">HTML</button>
+              <button class="code-copy-btn">Copy</button>
+            </div>
+            <pre class="code-panel is-active" data-lang="html"><code>&lt;button class="btn btn-sm btn-primary btn-ripple"&gt;Small Btn&lt;/button&gt;
+&lt;button class="btn btn-md btn-primary btn-ripple"&gt;Medium (Default)&lt;/button&gt;
+&lt;button class="btn btn-lg btn-primary btn-ripple"&gt;Large Button&lt;/button&gt;</code></pre>
+          </div>
+        </div>
+
+        <!-- Button Special States -->
+        <div class="component-card">
+          <div class="component-meta">
+            <h3 class="component-name">Special Button States</h3>
+            <p class="component-desc">Dynamic loading indicators, icon attachments, and disabled states.</p>
+          </div>
+          
+          <div class="component-sandbox">
+            <button class="btn btn-primary btn-loading">Loading</button>
+            <button class="btn btn-primary btn-ripple" disabled>Disabled</button>
+            <button class="btn btn-outline btn-ripple">
+              <svg style="width:1.15rem;height:1.15rem" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+              Prepend Icon
+            </button>
+            <button class="btn btn-icon btn-outline btn-ripple btn-pill" aria-label="Like Option">
+              <svg style="width:1.25rem;height:1.25rem" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="component-code-drawer">
+            <div class="code-tabs-header">
+              <button class="code-tab-btn is-active" data-lang="html">HTML</button>
+              <button class="code-copy-btn">Copy</button>
+            </div>
+            <pre class="code-panel is-active" data-lang="html"><code>&lt;!-- Loading Spinner --&gt;
+&lt;button class="btn btn-primary btn-loading"&gt;Loading&lt;/button&gt;
+
+&lt;!-- Disabled --&gt;
+&lt;button class="btn btn-primary btn-ripple" disabled&gt;Disabled&lt;/button&gt;
+
+&lt;!-- Prefix Icon --&gt;
+&lt;button class="btn btn-outline btn-ripple"&gt;
+  &lt;svg class="icon" ...&gt;...&lt;/svg&gt;
+  Prepend Icon
+&lt;/button&gt;
+
+&lt;!-- Icon Only Button (Circular) --&gt;
+&lt;button class="btn btn-icon btn-outline btn-ripple btn-pill"&gt;
+  &lt;svg class="icon" ...&gt;...&lt;/svg&gt;
+&lt;/button&gt;</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION: INPUTS & FORMS
+           ========================================================= -->
+      <section id="forms" class="showroom-section">
+        <div class="section-intro">
+          <h1 class="section-title">Inputs & Form Controls</h1>
+          <p class="section-desc">Interactive inputs, custom select dropdowns, toggles, checkboxes, floating labels, and validation helpers.</p>
+        </div>
+
+        <!-- Text Inputs -->
+        <div class="component-card">
+          <div class="component-meta">
+            <h3 class="component-name">Standard Input Fields</h3>
+            <p class="component-desc">Text inputs, placeholders, and label alignments.</p>
+          </div>
+          
+          <div class="component-sandbox" style="justify-content: stretch; max-width: 500px; margin: 0 auto">
+            <div style="width: 100%; display: flex; flex-direction: column; gap: var(--space-4)">
+              <div class="form-group">
+                <label class="form-label" for="username-field">Username <span class="required">*</span></label>
+                <input type="text" id="username-field" class="form-control" placeholder="Enter username...">
+                <span class="form-hint">Must be unique and under 20 characters.</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="notes-field">Bio / Description</label>
+                <textarea id="notes-field" class="form-control" placeholder="Write a short summary about yourself..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="component-code-drawer">
+            <div class="code-tabs-header">
+              <button class="code-tab-btn is-active" data-lang="html">HTML</button>
+              <button class="code-copy-btn">Copy</button>
+            </div>
+            <pre class="code-panel is-active" data-lang="html"><code>&lt;div class="form-group"&gt;
+  &lt;label class="form-label" for="username-field"&gt;Username &lt;span class="required"&gt;*&lt;/span&gt;&lt;/label&gt;
+  &lt;input type="text" id="username-field" class="form-control" placeholder="Enter username..."&gt;
+  &lt;span class="form-hint"&gt;Must be unique and under 20 characters.&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class="form-group"&gt;
+  &lt;label class="form-label" for="notes-field"&gt;Bio&lt;/label&gt;
+  &lt;textarea id="notes-field" class="form-control" placeholder="Write summary..."&gt;&lt;/textarea&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+
+        <!-- Custom Select dropdown -->
+        <div class="component-card">
+          <div class="component-meta">
+            <h3 class="component-name">Custom Select Dropdowns</h3>
+            <p class="component-desc">Replacing default browser select designs with a clean SVG chevron variant.</p>
+          </div>
+          
+          <div class="component-sandbox" style="justify-content: stretch; max-width: 500px; margin: 0 auto">
+            <div class="form-group" style="width: 100%">
+              <label class="form-label" for="country-select">Country Location</label>
+              <select id="country-select" class="form-select">
+                <option value="">Select country...</option>
+                <option value="us">United States</option>
+                <option value="uk">United Kingdom</option>
+                <option value="ca">Canada</option>
+                <option value="de">Germany</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="component-code-drawer">
+            <div class="code-tabs-header">
+              <button class="code-tab-btn is-active" data-lang="html">HTML</button>
+              <button class="code-copy-btn">Copy</button>
+            </div>
+            <pre class="code-panel is-active" data-lang="html"><code>&lt;div class="form-group"&gt;
+  &lt;label class="form-label" for="country-select"&gt;Country Location&lt;/label&gt;
+  &lt;select id="country-select" class="form-select"&gt;
+    &lt;option value=""&gt;Select country...&lt;/option&gt;
+    &lt;option value="us"&gt;United States&lt;/option&gt;
+    &lt;option value="uk"&gt;United Kingdom&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+
+        <!-- Checkboxes, Radios, Toggles -->
+        <div class="component-card">
+          <div class="component-meta">
+            <h3 class="component-name">Custom Selections & Toggle Controls</h3>
+            <p class="component-desc">Checkboxes, radio selections, and switches styled with absolute cross-browser uniformity.</p>
+          </div>
+          
+          <div class="component-sandbox" style="flex-direction: column; align-items: flex-start; max-width: 500px; margin: 0 auto; gap: var(--space-4)">
+            <label class="form-check">
+              <input type="checkbox" class="form-checkbox" checked>
+              <span>I agree to terms and conditions</span>
+            </label>
+
+            <div style="display: flex; gap: var(--space-6)">
+              <label class="form-check">
+                <input type="radio" name="gender" class="form-radio" checked>
+                <span>Male Option</span>
+              </label>
+              <label class="form-check">
+                <input type="radio" name="gender" class="form-radio">
+                <span>Female Option</span>
+              </label>
+            </div>
+
+            <label class="form-check">
+              <input type="checkbox" class="form-switch" checked>
+              <span>Receive Weekly Newsletter</span>
+            </label>
+          </div>
+
+          <div class="component-code-drawer">
+            <div class="code-tabs-header">
+              <button class="code-tab-btn is-active" data-lang="html">HTML</button>
+              <button class="code-copy-btn">Copy</button>
+            </div>
+            <pre class="code-panel is-active" data-lang="html"><code>&lt;!-- Custom Checkbox --&gt;
+&lt;label class="form-check"&gt;
+  &lt;input type="checkbox" class="form-checkbox" checked&gt;
+  &lt;span&gt;I agree to terms&lt;/span&gt;
+&lt;/label&gt;
+
+&lt;!-- Custom Radio --&gt;
+&lt;label class="form-check"&gt;
+  &lt;input type="radio" name="gender" class="form-radio" checked&gt;
+  &lt;span&gt;Male Option&lt;/span&gt;
+&lt;/label&gt;
+
+&lt;!-- iOS Switch --&gt;
+&lt;label class="form-check"&gt;
+  &lt;input type="checkbox" class="form-switch" checked&gt;
+  &lt;span&gt;Newsletter Settings&lt;/span&gt;
+&lt;/label&gt;</code></pre>
+          </div>
+        </div>
+
+        <!-- Floating Labels -->
+        <div class="component-card">
+          <div class="component-meta">
+            <h3 class="component-name">Floating Label Fields</h3>
+            <p class="component-desc">Labels that animate and float upward when input is focused or contains content.</p>
+          </div>
+          
+          <div class="component-sandbox" style="justify-content: stretch; max-width: 500px; margin: 0 auto">
+            <div style="width: 100%; display: flex; flex-direction: column; gap: var(--space-4)">
+              <div class="form-group form-floating">
+                <input type="email" id="float-email" class="form-control" placeholder="Email Address">
+                <label for="float-email">Email Address</label>
+              </div>
+              <div class="form-group form-floating">
+                <input type="password" id="float-pass" class="form-control" placeholder="Create Password">
+                <label for="float-pass">Create Password</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="component-code-drawer">
+            <div class="code-tabs-header">
+              <button class="code-tab-btn is-active" data-lang="html">HTML</button>
+              <button class="code-copy-btn">Copy</button>
+            </div>
+            <pre class="code-panel is-active" data-lang="html"><code>&lt;div class="form-group form-floating"&gt;
+  &lt;input type="email" id="float-email" class="form-control" placeholder="Email Address"&gt;
+  &lt;label for="float-email"&gt;Email Address&lt;/label&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+
+        <!-- Validation States -->
+        <div class="component-card">
+          <div class="component-meta">
+            <h3 class="component-name">Form Validation Fields</h3>
+            <p class="component-desc">Positive and negative feedback states showing check/alert icons and descriptive colors.</p>
+          </div>
+          
+          <div class="component-sandbox" style="justify-content: stretch; max-width: 500px; margin: 0 auto">
+            <div style="width: 100%; display: flex; flex-direction: column; gap: var(--space-4)">
+              <div class="form-group">
+                <label class="form-label" for="valid-email">Email Verification</label>
+                <input type="email" id="valid-email" class="form-control is-valid" value="user@example.com">
+                <span class="form-feedback is-valid">Email is valid and available.</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="invalid-email">Email Verification</label>
+                <input type="email" id="invalid-email" class="form-control is-invalid" value="invalid-email.com">
+                <span class="form-feedback is-invalid">Please enter a valid email format.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="component-code-drawer">
+            <div class="code-tabs-header">
+              <button class="code-tab-btn is-active" data-lang="html">HTML</button>
+              <button class="code-copy-btn">Copy</button>
+            </div>
+            <pre class="code-panel is-active" data-lang="html"><code>&lt;!-- Success State --&gt;
+&lt;div class="form-group"&gt;
+  &lt;input type="email" class="form-control is-valid" value="user@example.com"&gt;
+  &lt;span class="form-feedback is-valid"&gt;Email is valid.&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- Error State --&gt;
+&lt;div class="form-group"&gt;
+  &lt;input type="email" class="form-control is-invalid" value="invalid-email.com"&gt;
+  &lt;span class="form-feedback is-invalid"&gt;Please enter valid email.&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+
+        <!-- Slider Range & Search inputs -->
+        <div class="component-card">
+          <div class="component-meta">
+            <h3 class="component-name">Sliders & Search Inputs</h3>
+            <p class="component-desc">Range slider controls and search containers featuring clear-buttons.</p>
+          </div>
+          
+          <div class="component-sandbox" style="justify-content: stretch; max-width: 500px; margin: 0 auto">
+            <div style="width: 100%; display: flex; flex-direction: column; gap: var(--space-5)">
+              <div class="form-group">
+                <label class="form-label">Volume Level: <span id="volume-val" class="badge badge-primary">50</span></label>
+                <input type="range" class="form-range" min="0" max="100" value="50" oninput="document.getElementById('volume-val').innerText = this.value">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Interactive Search Box</label>
+                <div class="search-container">
+                  <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                  <input type="text" class="form-control" placeholder="Search files...">
+                  <button class="clear-btn" aria-label="Clear Search Input" onclick="this.previousElementSibling.value = ''; this.previousElementSibling.focus();">
+                    <svg style="width:0.875rem;height:0.875rem" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="component-code-drawer">
+            <div class="code-tabs-header">
+              <button class="code-tab-btn is-active" data-lang="html">HTML</button>
+              <button class="code-copy-btn">Copy</button>
+            </div>
+            <pre class="code-panel is-active" data-lang="html"><code>&lt;!-- Custom range input --&gt;
+&lt;input type="range" class="form-range" min="0" max="100" value="50"&gt;
+
+&lt;!-- Search box wrapper --&gt;
+&lt;div class="search-container"&gt;
+  &lt;svg class="search-icon"&gt;...&lt;/svg&gt;
+  &lt;input type="text" class="form-control" placeholder="Search..."&gt;
+  &lt;button class="clear-btn"&gt;...&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION: NAVIGATION
+           ========================================================= -->
+      <section id="navigation" class="showroom-section">
+        <div class="section-intro">
+          <h1 class="section-title">Navigation Elements</h1>
+          <p class="section-desc">Interactive tabs, dropdown menus, breadcrumb trails, and pagination counters.</p>
+        </div>
+
+        <!-- Underlined Tabs -->
+        <div class="component-card">
+          <div class="component-meta">
+            <h3 class="component-name">Sliding Underline Tabs</h3>
+            <p class="component-desc">Horizontal tab list with a sliding underline tracker that shifts with transition effects.</p>
+          </div>
+          
+          <div class="component-sandbox" style="flex-direction: column; align-items: stretch; max-width: 600px; margin: 0 auto">
+            <ul class="tab-list">
+              <li class="tab-item"><button class="tab-btn is-active" data-tab-target="#panel-1">Profile</button></li>
+              <li class="tab-item"><button class="tab-btn" data-tab-target="#panel-2">Billing Settings</button></li>
+              <li class="tab-item"><button class="tab-btn" data-tab-target="#panel-3">Security Keys</button></li>
+            </ul>
+            
+            <div style="min-height: 80px; padding: var(--space-4) 0">
+              <div id="panel-1" class="tab-panel is-active">
+                <h4 class="text-primary" style="margin-bottom: var(--space-2)">Profile Dashboard</h4>
+                <p class="text-muted" style="font-size:0.9rem">Manage account handles, avatars, and visual preferences here.</p>
+              </div>
+              <div id="panel-2" class="tab-panel" style="display: none">
+                <h4 class="text-primary" style="margin-bottom: var(--space-2)">Billing & Subscription</h4>
+                <p class="text-muted" style="font-size:0.9rem">View active invoices, subscription tier levels, and card methods.</p>
+              </div>
+              <div id="panel-3" class="tab-panel" style="display: none">
+                <h4 class="text-primary" style="margin-bottom: var(--space-2)">Security Settings</h4>
+                <p class="text-muted" style="font-size:0.9rem">Configure physical MFA keys, authentication factors, and sign-in sheets.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="component-code-drawer">
+            <div class="code-tabs-header">
+              <button class="code-tab-btn is-active" data-lang="html">HTML</button>
+              <button class="code-tab-btn" data-lang="javascript">JavaScript</button>
+              <button class="code-copy-btn">Copy</button>
+            </div>
+            <pre class="code-panel is-active" data-lang="html"><code>&lt;ul class="tab-list"&gt;
+  &lt;li class="tab-item"&gt;&lt;button class="tab-btn is-active" data-tab-target="#panel-1"&gt;Profile&lt;/button&gt;&lt;/li&gt;
+  &lt;li class="tab-item"&gt;&lt;button class="tab-btn" data-tab-target="#panel-2"&gt;Billing&lt;/button&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div class="tab-panels"&gt;
+  &lt;div id="panel-1" class="tab-panel is-active"&gt;Panel 1 content&lt;/div&gt;
+  &lt;div id="panel-2" class="tab-panel" style="display: none"&gt;Panel 2 content&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            <pre class="code-panel" data-lang="javascript"><code>/* Tab actions are handled globally by components.js */</code></pre>
+          </div>
+        </div>
+
+        <!-- Pill Tabs & Vertical Tabs -->
+        <div class="component-card">
+          <div class="component-meta">
+            <h3 class="component-name">Pill Tabs & Vertical Configurations</h3>
+            <p class="component-desc">Tab variations for settings panels and nested application dashboards.</p>
+          </div>
+          
+          <div class="component-sandbox" style="flex-direction: column; gap: var(--space-6); width: 100%">
+            <!-- Pill Tabs -->
+            <div style="display: flex; justify-content: center">
+              <ul class="tab-list-pill">
+                <li class="tab-item"><button class="tab-btn is-active" data-tab-target="#pill-panel-1">Weekly</button></li>
+                <li class="tab-item"><button class="tab-btn" data-tab-target="#pill-panel-2">Monthly</button></li>
+                <li class="tab-item"><button class="tab-btn" data-tab-target="#pill-panel-3">Yearly Overview</button></li>
+              </ul>
+            </div>
+            
+            <div style="text-align: center; font-size: 0.9rem; color: var(--text-muted); min-height: 40px">
+              <div id="pill-panel-1" class="tab-panel is-active">Displaying metrics from past 7 days.</div>
+              <div id="pill-panel-2" class="tab-panel" style="display: none">Displaying statistics from past 30 days.</div>
+              <div id="pill-panel-3" class="tab-panel" style="display: none">Displaying accumulated records from fiscal year 2026.</div>
+            </div>
+
+            <!-- Vertical tabs -->
+            <div class="tab-container-vertical" style="width: 100%; border-top: 1px solid var(--border-color); padding-top: var(--space-4)">
+              <ul class="tab-list-vertical">
+                <li class="tab-item"><button class="tab-btn is-active" data-tab-target="#vert-panel-1">General</button></li>
+                <li class="tab-item"><button class="tab-btn" data-tab-target="#vert-panel-2">Permissions</button></li>
+                <li class="tab-item"><button class="tab-btn" data-tab-target="#vert-panel-3">API Logs</button></li>
+              </ul>
+              
+              <div style="flex-grow: 1; padding: var(--space-2)">
+                <div id="vert-panel-1" class="tab-panel is-active">
+                  <h4 style="margin-bottom:var(--space-2)">General Preferences</h4>
+                  <p class="text-muted" style="font-size:0.9rem">Adjust dashboard system settings and organization domains.</p>
+                </div>
+                <div id="vert-panel-2" class="tab-panel" style="display: none">
+                  <h4 style="margin-bottom:var(--space-2)">User Permissions</h4>
+                  <p class="text-muted" style="font-size:0.9rem">Assign role clearances (Owner, Admin, Editor) to teammates.</p>
+                </div>
+                <div id="vert-panel-3" class="tab-panel" style="display: none">
+                  <h4 style="margin-bottom:var(--space-2)">API Request Logs</h4>
+                  <p class="text-muted" style="font-size:0.9rem">Audit network requests, access credentials, and response latency.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="component-code-drawer">
+            <div class="code-tabs-header">
+              <button class="code-tab-btn is-active" data-lang="html">HTML</button>
+              <button class="code-copy-btn">Copy</button>
+            </div>
+            <pre class="code-panel is-active" data-lang="html"><code>&lt;!-- Pill style tab list --&gt;
+&lt;ul class="tab-list-pill"&gt;
+  &lt;li class="tab-item"&gt;&lt;button class="tab-btn is-active" data-tab-target="#panel"&gt;Weekly&lt;/button&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- Vertical orientation tab layouts --&gt;
+&lt;div class="tab-container-vertical"&gt;
+  &lt;ul class="tab-list-vertical"&gt;
+    &lt;li class="tab-item"&gt;&lt;button class="tab-btn is-active" data-tab-target="#panel"&gt;General&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+
+        <!-- Breadcrumbs & Pagination -->
+        <div class="component-card">
+          <div class="component-meta">
+            <h3 class="component-name">Breadcrumbs & Pagination</h3>
+            <p class="component-desc">Path breadcrumbs for nested hierarchies, and navigation links for table records.</p>
+          </div>
+          
+          <div class="component-sandbox" style="flex-direction: column; gap: var(--space-5)">
+            <!-- Breadcrumbs -->
+            <nav aria-label="Breadcrumb navigation">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                <li class="breadcrumb-item"><a href="#">Settings</a></li>
+                <li class="breadcrumb-item"><a href="#">Developer</a></li>
+                <li class="breadcrumb-item is-active" aria-current="page">API Credentials</li>
+              </ol>
+            </nav>
+
+            <!-- Pagination -->
+            <nav aria-label="Page navigation">
+              <ul class="pagination">
+                <li class="page-item is-disabled"><button class="page-link" aria-label="Previous Page">&laquo;</button></li>
+                <li class="page-item is-active"><button class="page-link">1</button></li>
+                <li class="page-item"><button class="page-link">2</button></li>
+                <li class="page-item"><button class="page-link">3</button></li>
+                <li class="page-item"><button class="page-link" aria-label="Next Page">&raquo;</button></li>
+              </ul>
+            </nav>
+          </div>
+
+          <div class="component-code-drawer">
+            <div class="code-tabs-header">
+              <button class="code-tab-btn is-active" data-lang="html">HTML</button>
+              <button class="code-copy-btn">Copy</button>
+            </div>
+            <pre class="code-panel is-active" data-lang="html"><code>&lt;!-- Breadcrumb Navigation --&gt;
+&lt;nav class="breadcrumb"&gt;
+  &lt;ol class="breadcrumb"&gt;
+    &lt;li class="breadcrumb-item"&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li class="breadcrumb-item is-active"&gt;Settings&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;
+
+&lt;!-- Pagination Controls --&gt;
+&lt;ul class="pagination"&gt;
+  &lt;li class="page-item is-disabled"&gt;&lt;button class="page-link"&gt;&amp;laquo;&lt;/button&gt;&lt;/li&gt;
+  &lt;li class="page-item is-active"&gt;&lt;button class="page-link"&gt;1&lt;/button&gt;&lt;/li&gt;
+  &lt;li class="page-item"&gt;&lt;button class="page-link"&gt;2&lt;/button&gt;&lt;/li&gt;
+  &lt;li class="page-item"&gt;&lt;button class="page-link"&gt;&amp;raquo;&lt;/button&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+          </div>
+        </div>
+
+        <!-- Interactive Dropdowns -->
+        <div class="component-card">
+          <div class="component-meta">
+            <h3 class="component-name">Dropdown Menus</h3>
+            <p class="component-desc">Sleek, responsive overlay dropdown options triggered on user click.</p>
+          </div>
+          
+          <div class="component-sandbox">
+            <div class="dropdown" id="demo-dropdown">
+              <button class="btn btn-secondary btn-ripple" onclick="this.parentElement.classList.toggle('is-open')">
+                Dropdown Settings
+                <svg style="width:1rem;height:1rem" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+              </button>
+              <ul class="dropdown-menu">
+                <li><button class="dropdown-item">View Account profile</button></li>
+                <li><button class="dropdown-item">System Preferences</button></li>
+                <li class="dropdown-divider"></li>
+                <li><button class="dropdown-item" style="color:var(--color-danger)">Logout / Signout</button></li>
+              </ul>
+            </div>
+            
+            <!-- Global click-outside listener closure -->
+            <script>
+              document.addEventListener('click', (e) => {
+                const dd = document.getElementById('demo-dropdown');
+                if (dd && !dd.contains(e.target)) {
+                  dd.classList.remove('is-open');
+                }
+              });
+            </script>
+          </div>
+
+          <div class="component-code-drawer">
+            <div class="code-tabs-header">
+              <button class="code-tab-btn is-active" data-lang="html">HTML</button>
+              <button class="code-copy-btn">Copy</button>
+            </div>
+            <pre class="code-panel is-active" data-lang="html"><code>&lt;div class="dropdown"&gt;
+  &lt;button class="btn btn-secondary" onclick="this.parentElement.classList.toggle('is-open')"&gt;
+    Settings
+  &lt;/button&gt;
+  &lt;ul class="dropdown-menu"&gt;
+    &lt;li&gt;&lt;button class="dropdown-item"&gt;View profile&lt;/button&gt;&lt;/li&gt;
+    &lt;li class="dropdown-divider"&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button class="dropdown-item text-danger"&gt;Logout&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION: CONTAINERS
+           ========================================================= -->
+      <section id="containers" class="showroom-section">
+        <div class="section-intro">
+          <h1 class="section-title">Containers & Layout Blocks</h1>
+          <p class="section-desc">Card modules, details accordions, centered popup modals, and sliding page drawers.</p>
+        </div>
+
+        <!-- Cards -->
+        <div class="component-card">
+          <div class="component-meta">
+            <h3 class="component-name">Cards & Panel Surfaces</h3>
+            <p class="component-desc">Standard cards, hover-interactive panels, and glassmorphic variants.</p>
+          </div>
+          
+          <div class="component-sandbox" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-4); width: 100%">
+            <!-- Standard card -->
+            <div class="card">
+              <div class="card-header">
+                <h4 class="card-title">Project Standard</h4>
+                <div class="card-subtitle">Flat information layout</div>
+              </div>
+              <div class="card-body">
+                <p class="text-secondary" style="font-size:0.9rem">A standard card panel used to lay out generic dashboard segments.</p>
+              </div>
+            </div>
+
+            <!-- Interactive card -->
+            <div class="card card-interactive">
+              <div class="card-header">
+                <h4 class="card-title">Interactive Panel</h4>
+                <div class="card-subtitle">Translates and glows on hover</div>
+              </div>
+              <div class="card-body">
+                <p class="text-secondary" style="font-size:0.9rem">Triggers smooth transitions and elevates when user points to card.</p>
+              </div>
+            </div>
+
+            <!-- Glass Card -->
+            <div class="card card-glass" style="background-image: linear-gradient(135deg, rgba(255,255,255,0.4), rgba(255,255,255,0.1))">
+              <div class="card-header">
+                <h4 class="card-title">Glass Card</h4>
+                <div class="card-subtitle">Backdrop filters</div>
+              </div>
+              <div class="card-body">
+                <p class="text-secondary" style="font-size:0.9rem">Glassmorphism card built using translucent borders and blur filters.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="component-code-drawer">
+            <div class="code-tabs-header">
+              <button class="code-tab-btn is-active" data-lang="html">HTML</button>
+              <button class="code-copy-btn">Copy</button>
+            </div>
+            <pre class="code-panel is-active" data-lang="html"><code>&lt;!-- Standard Card --&gt;
+&lt;div class="card"&gt;
+  &lt;div class="card-header"&gt;
+    &lt;h4 class="card-title"&gt;Title&lt;/h4&gt;
+  &lt;/div&gt;
+  &lt;div class="card-body"&gt;Content...&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Hover Elevating Card --&gt;
+&lt;div class="card card-interactive"&gt;...&lt;/div&gt;
+
+&lt;!-- Translucent Glassmorphic Card --&gt;
+&lt;div class="card card-glass"&gt;...&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+
+        <!-- Accordions -->
+        <div class="component-card">
+          <div class="component-meta">
+            <h3 class="component-name">Accordions & Collapsibles</h3>
+            <p class="component-desc">Accordions supporting single-open constraints (accordion behavior) or multi-open panels.</p>
+          </div>
+          
+          <div class="component-sandbox" style="justify-content: stretch; max-width: 600px; margin: 0 auto">
+            <div class="accordion" data-single-open style="width: 100%">
+              <div class="accordion-item is-open">
+                <button class="accordion-header">
+                  <span>How can I customize semantic themes?</span>
+                  <svg class="accordion-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                  </svg>
+                </button>
+                <div class="accordion-collapse">
+                  <div class="accordion-body">
+                    You can override the HSL variables declared in <code>variables.css</code>. By changing <code>--color-primary-hue</code>, the system automatically adapts buttons, borders, highlights, and toasts to matches your brand.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <button class="accordion-header">
+                  <span>Do these components work inside React/Vue?</span>
+                  <svg class="accordion-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                  </svg>
+                </button>
+                <div class="accordion-collapse">
+                  <div class="accordion-body">
+                    Yes! Since Aether UI is engineered using vanilla HTML structures, CSS tags, and standard JavaScript listeners, you can easily wrap the HTML snippets in JSX or template tags and load components directly.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="component-code-drawer">
+            <div class="code-tabs-header">
+              <button class="code-tab-btn is-active" data-lang="html">HTML</button>
+              <button class="code-copy-btn">Copy</button>
+            </div>
+            <pre class="code-panel is-active" data-lang="html"><code>&lt;!-- Add data-single-open to auto-close other siblings when clicked --&gt;
+&lt;div class="accordion" data-single-open&gt;
+  &lt;div class="accordion-item is-open"&gt;
+    &lt;button class="accordion-header"&gt;
+      &lt;span&gt;Accordion Title&lt;/span&gt;
+      &lt;svg class="accordion-icon"&gt;...&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;div class="accordion-collapse"&gt;
+      &lt;div class="accordion-body"&gt;Content...&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+
+        <!-- Overlays (Modals & Drawers) -->
+        <div class="component-card">
+          <div class="component-meta">
+            <h3 class="component-name">Centered Modals & Side Drawers</h3>
+            <p class="component-desc">Centering overlay modals and slide-out dashboard drawers featuring background blurs and scroll locking.</p>
+          </div>
+          
+          <div class="component-sandbox">
+            <button class="btn btn-primary btn-ripple" data-modal-target="#demo-modal">Open Center Modal</button>
+            <button class="btn btn-secondary btn-ripple" data-drawer-target="#demo-drawer-left">Left Side Drawer</button>
+            <button class="btn btn-secondary btn-ripple" data-drawer-target="#demo-drawer-right">Right Side Drawer</button>
+          </div>
+
+          <!-- DEMO MODAL COMPONENT CONTAINER -->
+          <div class="modal-overlay" id="demo-modal" data-backdrop-close="true">
+            <div class="modal-dialog">
+              <div class="modal-header">
+                <h3 class="modal-title">Delete Access Credentials</h3>
+                <button class="modal-close" data-modal-close aria-label="Close Modal">
+                  <svg style="width:1.25rem;height:1.25rem" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+              <div class="modal-body">
+                <p class="text-secondary" style="margin-bottom:var(--space-3)">Are you sure you want to permanently delete these API credentials? This operation cannot be reversed.</p>
+                <div class="alert alert-danger">
+                  <svg class="alert-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+                  </svg>
+                  <div>
+                    <div class="alert-title">Warning</div>
+                    This will invalidate 12 connected background processes.
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button class="btn btn-secondary btn-ripple" data-modal-close>Cancel</button>
+                <button class="btn btn-danger btn-ripple" onclick="Toast.success('Credentials deleted successfully!', 3000); document.getElementById('demo-modal').classList.remove('is-open'); document.body.classList.remove('modal-open')">Permanently Delete</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- DEMO DRAWER COMPONENT CONTAINER (LEFT) -->
+          <div class="drawer-overlay" id="demo-drawer-left">
+            <div class="drawer-dialog drawer-left">
+              <div class="drawer-header">
+                <h3 class="drawer-title">Navigation Directory</h3>
+                <button class="drawer-close" data-drawer-close aria-label="Close Drawer">
+                  <svg style="width:1.25rem;height:1.25rem" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+              <div class="drawer-body">
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: var(--space-4)">
+                  <li><a href="#" class="sidebar-nav-link">Main Dashboard</a></li>
+                  <li><a href="#" class="sidebar-nav-link">Analytical Sheets</a></li>
+                  <li><a href="#" class="sidebar-nav-link">Sales & Billing</a></li>
+                  <li><a href="#" class="sidebar-nav-link">API Keys Portal</a></li>
+                </ul>
+              </div>
+              <div class="drawer-footer">
+                <span class="text-muted" style="font-size: 0.8rem">Aether System v1.0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- DEMO DRAWER COMPONENT CONTAINER (RIGHT) -->
+          <div class="drawer-overlay" id="demo-drawer-right">
+            <div class="drawer-dialog drawer-right">
+              <div class="drawer-header">
+                <h3 class="drawer-title">User Account Details</h3>
+                <button class="drawer-close" data-drawer-close aria-label="Close Drawer">
+                  <svg style="width:1.25rem;height:1.25rem" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+              <div class="drawer-body" style="display: flex; flex-direction: column; gap: var(--space-5)">
+                <div style="display:flex; align-items:center; gap: var(--space-4)">
+                  <div class="skeleton-avatar" style="background-color: var(--color-primary-light); display:flex; align-items:center; justify-content:center; color: var(--color-primary); font-weight:700">JD</div>
+                  <div>
+                    <h4 class="text-primary">Johnathan Doe</h4>
+                    <span class="badge badge-success badge-pill">Active Administrator</span>
+                  </div>
+                </div>
+                
+                <hr style="border:none; border-top: 1px solid var(--border-color)">
+                
+                <div class="form-group">
+                  <label class="form-label">Full Account Name</label>
+                  <input type="text" class="form-control" value="Johnathan Doe" readonly>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Sign-in Email</label>
+                  <input type="email" class="form-control" value="john.doe@aether.co" readonly>
+                </div>
+              </div>
+              <div class="drawer-footer">
+                <button class="btn btn-secondary btn-ripple" data-drawer-close>Close</button>
+                <button class="btn btn-primary btn-ripple" onclick="Toast.info('Editing profile is disabled in demo.', 3000)">Edit Details</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="component-code-drawer">
+            <div class="code-tabs-header">
+              <button class="code-tab-btn is-active" data-lang="html">HTML</button>
+              <button class="code-copy-btn">Copy</button>
+            </div>
+            <pre class="code-panel is-active" data-lang="html"><code>&lt;!-- Button triggers (handled by components.js listeners) --&gt;
+&lt;button class="btn btn-primary" data-modal-target="#modal-id"&gt;Open Modal&lt;/button&gt;
+&lt;button class="btn btn-secondary" data-drawer-target="#drawer-id"&gt;Open Drawer&lt;/button&gt;
+
+&lt;!-- Center Modal Overlay --&gt;
+&lt;div class="modal-overlay" id="modal-id"&gt;
+  &lt;div class="modal-dialog"&gt;
+    &lt;div class="modal-header"&gt;
+      &lt;h3 class="modal-title"&gt;Modal Title&lt;/h3&gt;
+      &lt;button class="modal-close" data-modal-close&gt;&amp;times;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="modal-body"&gt;Content...&lt;/div&gt;
+    &lt;div class="modal-footer"&gt;
+      &lt;button class="btn" data-modal-close&gt;Close&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Side Drawer Overlay --&gt;
+&lt;div class="drawer-overlay" id="drawer-id"&gt;
+  &lt;!-- Change drawer-right to drawer-left for opposite slide out --&gt;
+  &lt;div class="drawer-dialog drawer-right"&gt;
+    &lt;div class="drawer-header"&gt;...&lt;/div&gt;
+    &lt;div class="drawer-body"&gt;...&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION: FEEDBACK & STATUS
+           ========================================================= -->
+      <section id="feedback" class="showroom-section">
+        <div class="section-intro">
+          <h1 class="section-title">Feedback & Status Indicators</h1>
+          <p class="section-desc">Banner alerts, badge labels, skeleton loading modules, and stacking toast notifications.</p>
+        </div>
+
+        <!-- Inline Alerts -->
+        <div class="component-card">
+          <div class="component-meta">
+            <h3 class="component-name">Inline Alert Banners</h3>
+            <p class="component-desc">Notification banners representing successful, information, warning, and danger reports.</p>
+          </div>
+          
+          <div class="component-sandbox" style="flex-direction: column; align-items: stretch; max-width: 600px; margin: 0 auto; gap: var(--space-4)">
+            <div class="alert alert-success">
+              <svg class="alert-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <div>
+                <div class="alert-title">Profile Sync Completed</div>
+                Personal details have successfully synced across all connected devices.
+              </div>
+            </div>
+            
+            <div class="alert alert-info">
+              <svg class="alert-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 111.063.852l-.708 2.836a.75.75 0 001.063.852l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <div>
+                <div class="alert-title">Software Update Available</div>
+                Version v1.1.0 is available. Check setting preferences for updates.
+              </div>
+            </div>
+          </div>
+
+          <div class="component-code-drawer">
+            <div class="code-tabs-header">
+              <button class="code-tab-btn is-active" data-lang="html">HTML</button>
+              <button class="code-copy-btn">Copy</button>
+            </div>
+            <pre class="code-panel is-active" data-lang="html"><code>&lt;div class="alert alert-success"&gt;
+  &lt;svg class="alert-icon"&gt;...&lt;/svg&gt;
+  &lt;div&gt;
+    &lt;div class="alert-title"&gt;Alert Title&lt;/div&gt;
+    Descriptive body message goes here...
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+
+        <!-- Badges -->
+        <div class="component-card">
+          <div class="component-meta">
+            <h3 class="component-name">Badge & Label Indicators</h3>
+            <p class="component-desc">Color pills, solid badges, and dot indicator tags.</p>
+          </div>
+          
+          <div class="component-sandbox">
+            <span class="badge badge-primary">Primary Tag</span>
+            <span class="badge badge-secondary">Secondary</span>
+            <span class="badge badge-success badge-pill">
+              <span class="badge-dot"></span>
+              Pill Success
+            </span>
+            <span class="badge badge-warning badge-pill">Warning</span>
+            <span class="badge badge-danger badge-solid">Solid Danger</span>
+          </div>
+
+          <div class="component-code-drawer">
+            <div class="code-tabs-header">
+              <button class="code-tab-btn is-active" data-lang="html">HTML</button>
+              <button class="code-copy-btn">Copy</button>
+            </div>
+            <pre class="code-panel is-active" data-lang="html"><code>&lt;span class="badge badge-primary"&gt;Primary Tag&lt;/span&gt;
+
+&lt;!-- Pill variation with leading status dot --&gt;
+&lt;span class="badge badge-success badge-pill"&gt;
+  &lt;span class="badge-dot"&gt;&lt;/span&gt;
+  Pill Success
+&lt;/span&gt;
+
+&lt;!-- Solid block variation --&gt;
+&lt;span class="badge badge-danger badge-solid"&gt;Solid Danger&lt;/span&gt;</code></pre>
+          </div>
+        </div>
+
+        <!-- Stacking Toasts -->
+        <div class="component-card">
+          <div class="component-meta">
+            <h3 class="component-name">Stacking Toast Notifications</h3>
+            <p class="component-desc">Dynamic toast triggers that stack vertically, slide from corners, and decay over timers.</p>
+          </div>
+          
+          <div class="component-sandbox">
+            <button class="btn btn-primary btn-ripple" onclick="Toast.success('Database migration completed successfully!')">Success Toast</button>
+            <button class="btn btn-secondary btn-ripple" onclick="Toast.info('A new background update is downloading.')">Info Toast</button>
+            <button class="btn btn-outline btn-ripple" onclick="Toast.warning('Disk capacity exceeds 85%. Consider clearing cache.')">Warning Toast</button>
+            <button class="btn btn-danger btn-ripple" onclick="Toast.error('Network request failed. Please check internet connection.')">Error Toast</button>
+          </div>
+
+          <div class="component-code-drawer">
+            <div class="code-tabs-header">
+              <button class="code-tab-btn is-active" data-lang="html">HTML</button>
+              <button class="code-tab-btn" data-lang="javascript">JavaScript</button>
+              <button class="code-copy-btn">Copy</button>
+            </div>
+            <pre class="code-panel is-active" data-lang="html"><code>&lt;!-- Triggers mapped to window.Toast calls in JS --&gt;
+&lt;button class="btn" onclick="Toast.success('Message details')"&gt;Trigger&lt;/button&gt;</code></pre>
+            <pre class="code-panel" data-lang="javascript"><code>// Global Toast class functions
+Toast.success('Database migration completed!');
+Toast.error('Transaction declined.', 5000); // custom duration in ms
+Toast.info('New message received.');
+Toast.warning('Low battery warning.');</code></pre>
+          </div>
+        </div>
+
+        <!-- Skeletons -->
+        <div class="component-card">
+          <div class="component-meta">
+            <h3 class="component-name">Skeleton Loading Elements</h3>
+            <p class="component-desc">Pulsing shimmer blocks simulating page loading grids.</p>
+          </div>
+          
+          <div class="component-sandbox" style="justify-content: stretch; max-width: 480px; margin: 0 auto">
+            <!-- Simulated Loading Card -->
+            <div class="card" style="width: 100%">
+              <div style="display:flex; align-items:center; gap: var(--space-4)">
+                <div class="skeleton skeleton-avatar"></div>
+                <div style="flex-grow: 1">
+                  <div class="skeleton skeleton-text short"></div>
+                  <div class="skeleton skeleton-text medium" style="margin-bottom:0"></div>
+                </div>
+              </div>
+              
+              <div class="skeleton skeleton-image" style="margin: var(--space-2) 0"></div>
+              
+              <div style="display:flex; gap: var(--space-3)">
+                <div class="skeleton skeleton-btn"></div>
+                <div class="skeleton skeleton-btn"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="component-code-drawer">
+            <div class="code-tabs-header">
+              <button class="code-tab-btn is-active" data-lang="html">HTML</button>
+              <button class="code-copy-btn">Copy</button>
+            </div>
+            <pre class="code-panel is-active" data-lang="html"><code>&lt;!-- Circle Avatar skeleton --&gt;
+&lt;div class="skeleton skeleton-avatar"&gt;&lt;/div&gt;
+
+&lt;!-- Row Text --&gt;
+&lt;div class="skeleton skeleton-text short"&gt;&lt;/div&gt;
+&lt;div class="skeleton skeleton-text medium"&gt;&lt;/div&gt;
+
+&lt;!-- Block media --&gt;
+&lt;div class="skeleton skeleton-image"&gt;&lt;/div&gt;
+
+&lt;!-- Button outline --&gt;
+&lt;div class="skeleton skeleton-btn"&gt;&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION: SPECIALTY
+           ========================================================= -->
+      <section id="specials" class="showroom-section">
+        <div class="section-intro">
+          <h1 class="section-title">Specialty Components</h1>
+          <p class="section-desc">Custom OTP passcode numeric grids, CSS-based tooltips, and glassmorphic designs.</p>
+        </div>
+
+        <!-- OTP inputs -->
+        <div class="component-card">
+          <div class="component-meta">
+            <h3 class="component-name">Numeric OTP Passcode Grids</h3>
+            <p class="component-desc">A secure 6-digit passcode grid supporting copy-paste parsing and keyboard backspace routing.</p>
+          </div>
+          
+          <div class="component-sandbox" style="flex-direction: column; gap: var(--space-4)">
+            <div class="otp-group">
+              <div class="otp-container">
+                <input type="text" class="otp-input" maxlength="1" inputmode="numeric">
+                <input type="text" class="otp-input" maxlength="1" inputmode="numeric">
+                <input type="text" class="otp-input" maxlength="1" inputmode="numeric">
+                <input type="text" class="otp-input" maxlength="1" inputmode="numeric">
+                <input type="text" class="otp-input" maxlength="1" inputmode="numeric">
+                <input type="text" class="otp-input" maxlength="1" inputmode="numeric">
+              </div>
+              <span class="form-hint">Type or paste the 6-digit verification code.</span>
+            </div>
+            
+            <button class="btn btn-primary btn-ripple btn-sm" onclick="verifyOTP(this)">Verify passcode</button>
+            
+            <script>
+              function verifyOTP(btn) {
+                const inputs = document.querySelectorAll('.otp-container .otp-input');
+                let code = '';
+                inputs.forEach(i => code += i.value);
+                if (code.length === 6) {
+                  btn.classList.add('btn-loading');
+                  setTimeout(() => {
+                    btn.classList.remove('btn-loading');
+                    Toast.success(`Verification successful! Code: ${code}`, 3000);
+                  }, 1500);
+                } else {
+                  Toast.error('Please enter the full 6-digit passcode.', 3000);
+                  // Highlight invalid grids
+                  inputs.forEach(i => {
+                    if (!i.value) {
+                      i.style.borderColor = 'var(--color-danger)';
+                      setTimeout(() => i.style.borderColor = '', 2000);
+                    }
+                  });
+                }
+              }
+            </script>
+          </div>
+
+          <div class="component-code-drawer">
+            <div class="code-tabs-header">
+              <button class="code-tab-btn is-active" data-lang="html">HTML</button>
+              <button class="code-tab-btn" data-lang="javascript">JavaScript</button>
+              <button class="code-copy-btn">Copy</button>
+            </div>
+            <pre class="code-panel is-active" data-lang="html"><code>&lt;div class="otp-container"&gt;
+  &lt;input type="text" class="otp-input" maxlength="1" inputmode="numeric"&gt;
+  &lt;input type="text" class="otp-input" maxlength="1" inputmode="numeric"&gt;
+  &lt;input type="text" class="otp-input" maxlength="1" inputmode="numeric"&gt;
+  &lt;input type="text" class="otp-input" maxlength="1" inputmode="numeric"&gt;
+  &lt;input type="text" class="otp-input" maxlength="1" inputmode="numeric"&gt;
+  &lt;input type="text" class="otp-input" maxlength="1" inputmode="numeric"&gt;
+&lt;/div&gt;</code></pre>
+            <pre class="code-panel" data-lang="javascript"><code>/* Auto-focus, backspace, and paste distribution managed by components.js */</code></pre>
+          </div>
+        </div>
+
+        <!-- Tooltips -->
+        <div class="component-card">
+          <div class="component-meta">
+            <h3 class="component-name">CSS Tooltips</h3>
+            <p class="component-desc">Lightweight CSS tooltips triggered on hover positioning (top, bottom, left, right).</p>
+          </div>
+          
+          <div class="component-sandbox" style="gap: var(--space-10); padding: var(--space-10)">
+            <div class="tooltip-container">
+              <button class="btn btn-outline btn-ripple btn-sm">Hover Top</button>
+              <span class="tooltip-text tooltip-top">This tooltip floats above the element.</span>
+            </div>
+            
+            <div class="tooltip-container">
+              <button class="btn btn-outline btn-ripple btn-sm">Hover Bottom</button>
+              <span class="tooltip-text tooltip-bottom">This tooltip floats below the element.</span>
+            </div>
+
+            <div class="tooltip-container">
+              <button class="btn btn-outline btn-ripple btn-sm">Hover Left</button>
+              <span class="tooltip-text tooltip-left">Leftward tooltip info.</span>
+            </div>
+
+            <div class="tooltip-container">
+              <button class="btn btn-outline btn-ripple btn-sm">Hover Right</button>
+              <span class="tooltip-text tooltip-right">Rightward tooltip info.</span>
+            </div>
+          </div>
+
+          <div class="component-code-drawer">
+            <div class="code-tabs-header">
+              <button class="code-tab-btn is-active" data-lang="html">HTML</button>
+              <button class="code-copy-btn">Copy</button>
+            </div>
+            <pre class="code-panel is-active" data-lang="html"><code>&lt;!-- Wrap target in tooltip-container and add tooltip-text --&gt;
+&lt;div class="tooltip-container"&gt;
+  &lt;button class="btn"&gt;Target&lt;/button&gt;
+  &lt;!-- Orientations: tooltip-top, tooltip-bottom, tooltip-left, tooltip-right --&gt;
+  &lt;span class="tooltip-text tooltip-top"&gt;Tooltip text details&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+
+        <!-- Glassmorphism Panel Showcase -->
+        <div class="component-card">
+          <div class="component-meta">
+            <h3 class="component-name">Glassmorphism Panels</h3>
+            <p class="component-desc">Advanced background saturations and radial linear gradient filters creating premium frosted glass textures.</p>
+          </div>
+          
+          <div class="component-sandbox" style="background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899); padding: var(--space-10); border-radius: var(--radius-md)">
+            <div class="glass-panel" style="padding: var(--space-6); max-width: 380px; width: 100%; display: flex; flex-direction: column; gap: var(--space-4)">
+              <h4 class="glass-title-glow" style="font-family: var(--font-heading); font-size: 1.5rem; font-weight:800">Aether Glass</h4>
+              <p style="color: #f1f5f9; font-size: 0.9rem; line-height: 1.5">Frosted glass effect that blends dynamically against underlying vibrant background color rings.</p>
+              <button class="btn btn-primary btn-ripple btn-sm" style="align-self: flex-start; background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.3); color: white; font-weight:600">Explore Glass</button>
+            </div>
+          </div>
+
+          <div class="component-code-drawer">
+            <div class="code-tabs-header">
+              <button class="code-tab-btn is-active" data-lang="html">HTML</button>
+              <button class="code-copy-btn">Copy</button>
+            </div>
+            <pre class="code-panel is-active" data-lang="html"><code>&lt;!-- Add glass-panel preset --&gt;
+&lt;div class="glass-panel"&gt;
+  &lt;h4 class="glass-title-glow"&gt;Glassmorphic Title&lt;/h4&gt;
+  &lt;p&gt;Translucent text...&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Shared Component JavaScript -->
+  <script src="js/components.js"></script>
+  <!-- Showroom Interface Controller -->
+  <script src="js/showroom.js"></script>
+</body>
+</html>

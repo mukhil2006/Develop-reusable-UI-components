@@ -1,0 +1,168 @@
+/* -------------------------------------------------------------
+ * DESIGN SYSTEM - VARIABLES & TOKENS
+ * Premium theme settings with built-in Light/Dark mode.
+ * ------------------------------------------------------------- */
+
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Font Families */
+  --font-heading: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'SFMono-Regular', Consolas, "Liberation Mono", Menlo, monospace;
+
+  /* HSL Base Color Tones */
+  --color-primary-hue: 262;   /* Violet */
+  --color-primary-sat: 83%;
+  --color-secondary-hue: 220; /* Indigo/Blue */
+  --color-secondary-sat: 89%;
+  --color-success-hue: 142;   /* Emerald */
+  --color-success-sat: 76%;
+  --color-warning-hue: 38;    /* Amber */
+  --color-warning-sat: 92%;
+  --color-danger-hue: 350;    /* Rose */
+  --color-danger-sat: 89%;
+
+  /* Functional Colors (Light Mode) */
+  --color-primary: hsl(var(--color-primary-hue), var(--color-primary-sat), 58%);
+  --color-primary-hover: hsl(var(--color-primary-hue), var(--color-primary-sat), 50%);
+  --color-primary-active: hsl(var(--color-primary-hue), var(--color-primary-sat), 40%);
+  --color-primary-light: hsl(var(--color-primary-hue), var(--color-primary-sat), 95%);
+  --color-primary-glass: hsla(var(--color-primary-hue), var(--color-primary-sat), 58%, 0.1);
+
+  --color-secondary: hsl(var(--color-secondary-hue), var(--color-secondary-sat), 55%);
+  --color-secondary-hover: hsl(var(--color-secondary-hue), var(--color-secondary-sat), 48%);
+  --color-secondary-active: hsl(var(--color-secondary-hue), var(--color-secondary-sat), 38%);
+  --color-secondary-light: hsl(var(--color-secondary-hue), var(--color-secondary-sat), 96%);
+
+  --color-success: hsl(var(--color-success-hue), var(--color-success-sat), 45%);
+  --color-success-hover: hsl(var(--color-success-hue), var(--color-success-sat), 38%);
+  --color-success-light: hsl(var(--color-success-hue), var(--color-success-sat), 95%);
+
+  --color-warning: hsl(var(--color-warning-hue), var(--color-warning-sat), 48%);
+  --color-warning-hover: hsl(var(--color-warning-hue), var(--color-warning-sat), 40%);
+  --color-warning-light: hsl(var(--color-warning-hue), var(--color-warning-sat), 95%);
+
+  --color-danger: hsl(var(--color-danger-hue), var(--color-danger-sat), 55%);
+  --color-danger-hover: hsl(var(--color-danger-hue), var(--color-danger-sat), 48%);
+  --color-danger-light: hsl(var(--color-danger-hue), var(--color-danger-sat), 95%);
+
+  /* Neutrals (Light Mode) */
+  --bg-page: #f8fafc;         /* Slate 50 */
+  --bg-card: #ffffff;
+  --bg-card-hover: #f1f5f9;   /* Slate 100 */
+  --bg-input: #ffffff;
+  --bg-input-focus: #ffffff;
+  --bg-element: #e2e8f0;      /* Slate 200 */
+  --bg-element-hover: #cbd5e1;/* Slate 300 */
+  --border-color: #e2e8f0;    /* Slate 200 */
+  --border-color-hover: #cbd5e1;
+  --text-primary: #0f172a;    /* Slate 900 */
+  --text-secondary: #334155;  /* Slate 700 */
+  --text-muted: #64748b;      /* Slate 500 */
+  --text-inverse: #ffffff;
+
+  /* Shadows (Light Mode) */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.08);
+  --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
+  --shadow-glow: 0 0 20px 0 hsla(var(--color-primary-hue), var(--color-primary-sat), 58%, 0.25);
+  --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+
+  /* Glassmorphism Defaults */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-blur: 16px;
+
+  /* Spacing Scale (4px increments) */
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem;  /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem;    /* 16px */
+  --space-5: 1.25rem; /* 20px */
+  --space-6: 1.5rem;  /* 24px */
+  --space-8: 2rem;    /* 32px */
+  --space-10: 2.5rem; /* 40px */
+  --space-12: 3rem;   /* 48px */
+  --space-16: 4rem;   /* 64px */
+
+  /* Border Radius */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Focus Indicator Ring */
+  --focus-ring: 0 0 0 3px hsla(var(--color-primary-hue), var(--color-primary-sat), 58%, 0.35);
+
+  /* Animation Timings */
+  --transition-fast: 100ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 350ms cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* -------------------------------------------------------------
+ * DARK THEME OVERRIDES
+ * Applies when .dark-theme is active on document or media match
+ * ------------------------------------------------------------- */
+
+.dark-theme {
+  /* Functional Colors Overrides for Dark Mode */
+  --color-primary: hsl(var(--color-primary-hue), var(--color-primary-sat), 65%);
+  --color-primary-hover: hsl(var(--color-primary-hue), var(--color-primary-sat), 72%);
+  --color-primary-active: hsl(var(--color-primary-hue), var(--color-primary-sat), 78%);
+  --color-primary-light: hsl(var(--color-primary-hue), var(--color-primary-sat), 15%);
+  --color-primary-glass: hsla(var(--color-primary-hue), var(--color-primary-sat), 65%, 0.15);
+
+  --color-secondary: hsl(var(--color-secondary-hue), var(--color-secondary-sat), 68%);
+  --color-secondary-hover: hsl(var(--color-secondary-hue), var(--color-secondary-sat), 75%);
+  --color-secondary-active: hsl(var(--color-secondary-hue), var(--color-secondary-sat), 80%);
+  --color-secondary-light: hsl(var(--color-secondary-hue), var(--color-secondary-sat), 15%);
+
+  --color-success: hsl(var(--color-success-hue), var(--color-success-sat), 50%);
+  --color-success-hover: hsl(var(--color-success-hue), var(--color-success-sat), 58%);
+  --color-success-light: hsl(var(--color-success-hue), var(--color-success-sat), 12%);
+
+  --color-warning: hsl(var(--color-warning-hue), var(--color-warning-sat), 52%);
+  --color-warning-hover: hsl(var(--color-warning-hue), var(--color-warning-sat), 60%);
+  --color-warning-light: hsl(var(--color-warning-hue), var(--color-warning-sat), 12%);
+
+  --color-danger: hsl(var(--color-danger-hue), var(--color-danger-sat), 62%);
+  --color-danger-hover: hsl(var(--color-danger-hue), var(--color-danger-sat), 70%);
+  --color-danger-light: hsl(var(--color-danger-hue), var(--color-danger-sat), 12%);
+
+  /* Neutrals (Dark Mode) */
+  --bg-page: #09090b;         /* Zinc 950 */
+  --bg-card: #18181b;         /* Zinc 900 */
+  --bg-card-hover: #27272a;   /* Zinc 800 */
+  --bg-input: #121214;
+  --bg-input-focus: #18181b;
+  --bg-element: #27272a;      /* Zinc 800 */
+  --bg-element-hover: #3f3f46;/* Zinc 700 */
+  --border-color: #27272a;    /* Zinc 800 */
+  --border-color-hover: #3f3f46;
+  --text-primary: #fafafa;    /* Zinc 50 */
+  --text-secondary: #d4d4d8;  /* Zinc 300 */
+  --text-muted: #a1a1aa;      /* Zinc 400 */
+  --text-inverse: #09090b;
+
+  /* Shadows (Dark Mode) */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 24px 0 hsla(var(--color-primary-hue), var(--color-primary-sat), 65%, 0.15);
+  --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.4);
+
+  /* Glassmorphism Defaults */
+  --glass-bg: rgba(24, 24, 27, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-blur: 20px;
+
+  /* Focus Indicator Ring */
+  --focus-ring: 0 0 0 3px hsla(var(--color-primary-hue), var(--color-primary-sat), 65%, 0.4);
+}

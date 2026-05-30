@@ -1,0 +1,215 @@
+/* -------------------------------------------------------------
+ * SPECIALTY COMPONENTS
+ * Tooltips, OTP inputs, and glassmorphism styling tools.
+ * ------------------------------------------------------------- */
+
+/* -------------------------------------------------------------
+ * OTP (One-Time Password) INPUTS
+ * ------------------------------------------------------------- */
+.otp-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+}
+
+.otp-container {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: center;
+}
+
+.otp-input {
+  width: 3.25rem;
+  height: 3.75rem;
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text-primary);
+  background-color: var(--bg-input);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: border-color var(--transition-normal), 
+              box-shadow var(--transition-normal), 
+              transform var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+.otp-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring), var(--shadow-glow);
+  transform: scale(1.05);
+}
+
+/* Chrome/Safari spinner override */
+.otp-input::-webkit-outer-spin-button,
+.otp-input::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+/* Firefox spinner override */
+.otp-input[type=number] {
+  appearance: textfield;
+}
+
+/* -------------------------------------------------------------
+ * CSS-BASED TOOLTIPS
+ * ------------------------------------------------------------- */
+.tooltip-container {
+  position: relative;
+  display: inline-block;
+  cursor: help;
+}
+
+.tooltip-text {
+  visibility: hidden;
+  width: max-content;
+  max-width: 15rem;
+  background-color: #0f172a; /* Force dark background for clarity */
+  color: #f8fafc;
+  text-align: center;
+  border-radius: var(--radius-xs);
+  padding: 0.375rem 0.625rem;
+  position: absolute;
+  z-index: 1000;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  opacity: 0;
+  transition: opacity var(--transition-normal) 150ms, 
+              transform var(--transition-normal) 150ms;
+  pointer-events: none;
+  box-shadow: var(--shadow-md);
+}
+
+/* Dark mode adjustment (keep tooltip dark for contrast against light page) */
+.dark-theme .tooltip-text {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+/* Tooltip Arrow */
+.tooltip-text::after {
+  content: "";
+  position: absolute;
+  border-width: 5px;
+  border-style: solid;
+}
+
+/* -------------------------------------------------------------
+ * TOOLTIP ORIENTATIONS
+ * ------------------------------------------------------------- */
+
+/* Top Position */
+.tooltip-top {
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+}
+.tooltip-top::after {
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border-color: #0f172a transparent transparent transparent;
+}
+.dark-theme .tooltip-top::after {
+  border-color: #f8fafc transparent transparent transparent;
+}
+
+/* Bottom Position */
+.tooltip-bottom {
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+}
+.tooltip-bottom::after {
+  bottom: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border-color: transparent transparent #0f172a transparent;
+}
+.dark-theme .tooltip-bottom::after {
+  border-color: transparent transparent #f8fafc transparent;
+}
+
+/* Left Position */
+.tooltip-left {
+  top: 50%;
+  right: 100%;
+  transform: translateY(-50%) translateX(8px);
+}
+.tooltip-left::after {
+  top: 50%;
+  left: 100%;
+  margin-top: -5px;
+  border-color: transparent transparent transparent #0f172a;
+}
+.dark-theme .tooltip-left::after {
+  border-color: transparent transparent transparent #f8fafc;
+}
+
+/* Right Position */
+.tooltip-right {
+  top: 50%;
+  left: 100%;
+  transform: translateY(-50%) translateX(-8px);
+}
+.tooltip-right::after {
+  top: 50%;
+  right: 100%;
+  margin-top: -5px;
+  border-color: transparent #0f172a transparent transparent;
+}
+.dark-theme .tooltip-right::after {
+  border-color: transparent #f8fafc transparent transparent;
+}
+
+/* Hover States to trigger animations */
+.tooltip-container:hover .tooltip-text,
+.tooltip-container:focus-within .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+
+.tooltip-container:hover .tooltip-top { transform: translateX(-50%) translateY(-6px); }
+.tooltip-container:hover .tooltip-bottom { transform: translateX(-50%) translateY(6px); }
+.tooltip-container:hover .tooltip-left { transform: translateY(-50%) translateX(-6px); }
+.tooltip-container:hover .tooltip-right { transform: translateY(-50%) translateX(6px); }
+
+/* -------------------------------------------------------------
+ * GLASSMORPHISM UTILITY PRESETS
+ * ------------------------------------------------------------- */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+}
+
+.dark-theme .glass-panel {
+  background: rgba(24, 24, 27, 0.5);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+.glass-title-glow {
+  background: linear-gradient(
+    135deg, 
+    hsl(var(--color-primary-hue), var(--color-primary-sat), 58%), 
+    hsl(var(--color-secondary-hue), var(--color-secondary-sat), 55%)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  display: inline-block;
+}

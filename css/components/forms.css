@@ -1,0 +1,480 @@
+/* -------------------------------------------------------------
+ * FORM CONTROLS & INPUTS
+ * Modern custom checkboxes, switches, inputs, and validation feedback.
+ * ------------------------------------------------------------- */
+
+/* Form Group Container */
+.form-group {
+  margin-bottom: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* Form Labels */
+.form-label {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.form-label .required {
+  color: hsl(var(--color-danger-hue), var(--color-danger-sat), 55%);
+  margin-left: 2px;
+}
+
+/* Standard Inputs & Textareas */
+.form-control {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.625rem 0.875rem;
+  width: 100%;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color var(--transition-normal), 
+              background-color var(--transition-normal), 
+              box-shadow var(--transition-normal);
+}
+
+.form-control::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+/* Hover & Focus States */
+.form-control:hover:not(:focus):not(:disabled) {
+  border-color: var(--border-color-hover);
+}
+
+.form-control:focus {
+  border-color: var(--color-primary);
+  background-color: var(--bg-input-focus);
+  box-shadow: var(--focus-ring);
+}
+
+.form-control:disabled {
+  background-color: var(--bg-element);
+  color: var(--text-muted);
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+/* Textarea Overrides */
+textarea.form-control {
+  min-height: 5rem;
+  resize: vertical;
+}
+
+/* -------------------------------------------------------------
+ * SELECT DROPDOWNS
+ * ------------------------------------------------------------- */
+.form-select {
+  appearance: none;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.625rem 2.25rem 0.625rem 0.875rem;
+  width: 100%;
+  box-sizing: border-box;
+  outline: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19.5 8.25l-7.5 7.5-7.5-7.5' /%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.875rem center;
+  background-size: 1rem;
+  transition: border-color var(--transition-normal), 
+              box-shadow var(--transition-normal);
+}
+
+.form-select:hover:not(:focus) {
+  border-color: var(--border-color-hover);
+}
+
+.form-select:focus {
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
+}
+
+/* -------------------------------------------------------------
+ * CUSTOM CHECKBOXES, RADIOS, & SWITCHES
+ * ------------------------------------------------------------- */
+
+/* Flex layout helper for check controls */
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2.5);
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+/* Checkbox Base Override */
+.form-checkbox {
+  appearance: none;
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xs);
+  background-color: var(--bg-input);
+  cursor: pointer;
+  position: relative;
+  outline: none;
+  transition: background-color var(--transition-normal), 
+              border-color var(--transition-normal), 
+              box-shadow var(--transition-normal);
+  vertical-align: text-top;
+  flex-shrink: 0;
+}
+
+.form-checkbox:hover:not(:checked):not(:disabled) {
+  border-color: var(--border-color-hover);
+}
+
+.form-checkbox:focus {
+  box-shadow: var(--focus-ring);
+}
+
+.form-checkbox:checked {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='3' stroke='white'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M4.5 12.75l6 6 9-13.5' /%3E%3C/svg%3E");
+  background-size: 0.75rem;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Radio Button Base Override */
+.form-radio {
+  appearance: none;
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background-color: var(--bg-input);
+  cursor: pointer;
+  position: relative;
+  outline: none;
+  transition: background-color var(--transition-normal), 
+              border-color var(--transition-normal), 
+              box-shadow var(--transition-normal);
+  vertical-align: text-top;
+  flex-shrink: 0;
+}
+
+.form-radio:hover:not(:checked):not(:disabled) {
+  border-color: var(--border-color-hover);
+}
+
+.form-radio:focus {
+  box-shadow: var(--focus-ring);
+}
+
+.form-radio:checked {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.form-radio:checked::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--text-inverse);
+  transform: translate(-50%, -50%);
+}
+
+/* iOS Toggle Switch */
+.form-switch {
+  appearance: none;
+  display: inline-block;
+  width: 2.5rem;
+  height: 1.375rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-element);
+  cursor: pointer;
+  position: relative;
+  outline: none;
+  transition: background-color var(--transition-normal), 
+              box-shadow var(--transition-normal);
+  flex-shrink: 0;
+}
+
+.form-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  background-color: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-normal);
+}
+
+.form-switch:focus {
+  box-shadow: var(--focus-ring);
+}
+
+.form-switch:checked {
+  background-color: var(--color-primary);
+}
+
+.form-switch:checked::after {
+  transform: translateX(1.125rem);
+}
+
+/* -------------------------------------------------------------
+ * FLOATING LABELS
+ * Modern label overlay transitions when typing in form controls
+ * ------------------------------------------------------------- */
+.form-floating {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse; /* Reorder in CSS flow */
+}
+
+.form-floating .form-control {
+  height: 3.5rem;
+  padding: 1.375rem 0.875rem 0.375rem; /* Large top padding to make space for floated label */
+}
+
+.form-floating label {
+  position: absolute;
+  top: 50%;
+  left: 0.875rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  transition: transform var(--transition-normal), 
+              font-size var(--transition-normal), 
+              color var(--transition-normal),
+              top var(--transition-normal);
+  transform-origin: 0 0;
+}
+
+/* Float label up when focus or text is entered */
+.form-floating .form-control:focus ~ label,
+.form-floating .form-control:not(:placeholder-shown) ~ label {
+  top: var(--space-2);
+  transform: scale(0.75) translateY(0);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* Placeholder override for floating label trick (needs standard placeholder text) */
+.form-floating .form-control::placeholder {
+  color: transparent !important;
+}
+
+/* -------------------------------------------------------------
+ * SEARCH BAR & COMPLEX INPUTS
+ * ------------------------------------------------------------- */
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+
+.input-group-text {
+  display: flex;
+  align-items: center;
+  padding: 0.375rem 0.875rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  background-color: var(--bg-element);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.input-group > .form-control {
+  position: relative;
+  flex: 1 1 auto;
+  width: 1%;
+  min-width: 0;
+}
+
+.input-group > :first-child {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.input-group > :last-child {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  margin-left: -1px;
+}
+
+.input-group > :not(:first-child):not(:last-child) {
+  border-radius: 0;
+  margin-left: -1px;
+}
+
+/* Modern Search input container with prefix icon */
+.search-container {
+  position: relative;
+  width: 100%;
+}
+
+.search-container .form-control {
+  padding-left: 2.5rem;
+  padding-right: 2.25rem;
+}
+
+.search-container .search-icon {
+  position: absolute;
+  left: 0.875rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-container .clear-btn {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: var(--space-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-normal), background-color var(--transition-normal);
+}
+
+.search-container .clear-btn:hover {
+  background-color: var(--bg-element);
+  color: var(--text-primary);
+}
+
+.search-container .form-control:not(:placeholder-shown) ~ .clear-btn {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* -------------------------------------------------------------
+ * RANGE / SLIDER
+ * ------------------------------------------------------------- */
+.form-range {
+  width: 100%;
+  height: 6px;
+  padding: 0;
+  background: var(--bg-element);
+  border-radius: var(--radius-pill);
+  outline: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  border: 2px solid var(--bg-card);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), background var(--transition-fast);
+}
+
+.form-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  background: var(--color-primary-hover);
+  box-shadow: 0 0 10px rgba(var(--color-primary-hue), 83%, 58%, 0.3);
+}
+
+/* -------------------------------------------------------------
+ * VALIDATION STATES & HELPER TEXT
+ * ------------------------------------------------------------- */
+
+/* Invalid / Error Input */
+.form-control.is-invalid {
+  border-color: var(--color-danger);
+  padding-right: calc(1.5em + 0.75rem);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23f43f5e' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z' /%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1.25rem;
+}
+
+.form-control.is-invalid:focus {
+  box-shadow: 0 0 0 3px hsla(var(--color-danger-hue), var(--color-danger-sat), 55%, 0.25);
+}
+
+/* Valid / Success Input */
+.form-control.is-valid {
+  border-color: var(--color-success);
+  padding-right: calc(1.5em + 0.75rem);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2310b981' stroke-width='2.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M4.5 12.75l6 6 9-13.5' /%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1.125rem;
+}
+
+.form-control.is-valid:focus {
+  box-shadow: 0 0 0 3px hsla(var(--color-success-hue), var(--color-success-sat), 45%, 0.25);
+}
+
+/* Feedback Helper Messages */
+.form-feedback {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  margin-top: 1px;
+  font-weight: 500;
+  display: block;
+}
+
+.form-feedback.is-invalid {
+  color: var(--color-danger);
+  animation: shake 0.35s linear;
+}
+
+.form-feedback.is-valid {
+  color: var(--color-success);
+}
+
+/* Form Helper Muted Hint */
+.form-hint {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+/* Feedback Invalid Shake effect */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
